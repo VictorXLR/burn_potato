@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GPU Potato</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🥔</text></svg>">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header>
+    <button id="menu-btn" class="icon-btn" aria-label="Toggle experiment list">☰</button>
+    <div class="brand" id="brand"><span class="potato">🥔</span><span class="brand-name">GPU Potato</span></div>
+    <span class="chip device" id="device-chip"><span class="dot"></span><span>connecting…</span></span>
+    <div class="spacer"></div>
+    <span class="chip" id="conn"><span class="dot"></span><span>offline</span></span>
+    <button class="icon-btn" id="results-btn">📊<span class="btn-label"> Results</span></button>
+    <button class="icon-btn" id="theme-btn" aria-label="Toggle theme">◐</button>
+  </header>
+
+  <aside>
+    <div class="search"><input id="search" type="search" placeholder="Search experiments  ( / )" autocomplete="off"></div>
+    <nav id="catalog"></nav>
+    <section id="telemetry"><div class="tele-title">Telemetry</div></section>
+  </aside>
+
+  <main>
+    <nav id="tabs"></nav>
+    <section id="view"></section>
+  </main>
+
+  <div id="toast"></div>
+  <script src="/static/app.js"></script>
+</body>
+</html>

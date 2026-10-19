@@ -1,0 +1,7 @@
+torch>=2.0
+numpy
+fastapi>=0.100
+uvicorn[standard]>=0.23
+# optional: richer GPU/CPU telemetry in the sidebar
+nvidia-ml-py
+psutil

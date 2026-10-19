@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gpu-potato"
+version = "2.0.0"
+description = "A live, pluggable playground for heating up your GPU: benchmarks, fractals, game theory and simulations in the browser."
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = [
+    "torch>=2.0",
+    "numpy",
+    "fastapi>=0.100",
+    "uvicorn[standard]>=0.23",
+]
+
+[project.optional-dependencies]
+telemetry = ["nvidia-ml-py", "psutil"]
+dev = ["pytest", "httpx"]
+
+[project.scripts]
+potato = "potato.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["potato*"]
+
+[tool.setuptools.package-data]
+potato = ["web/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
