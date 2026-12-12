@@ -46,15 +46,29 @@ python gpu_benchmarks.py --iterations 30 gemm --size 4096 --dtype fp16
 python gpu_benchmarks.py vram-copy --mib 128
 python gpu_benchmarks.py --device 0 host-transfer --direction h2d --mib 64
 python gpu_benchmarks.py --device 0 host-transfer --direction d2h --mib 64
+python gpu_benchmarks.py prefill --sequence 1024 --dtype fp16
+python gpu_benchmarks.py decode --sequence 4096 --batch 4
+python gpu_benchmarks.py train-step --width 512 --batch 64
 ```
 
 - **GEMM:** square matrix multiplication in FP32, FP16, or BF16, reporting TFLOP/s.
 - **VRAM copy:** effective device-copy GB/s (one read plus one write). Pick a
   buffer larger than the GPU's cache to approximate device-memory bandwidth.
 - **Host transfer:** one-way GB/s between pinned host memory and the selected GPU.
+- **Prefill:** causal attention over a synthetic prompt, reported in query tokens/s.
+- **Decode:** one query token per sequence over a fixed synthetic KV cache,
+  reported in query tokens/s. Does not generate text or grow the cache.
+- **Train step:** FP32 MLP forward pass, backward pass, and SGD update on a
+  synthetic batch, reported in samples/s.
+
+The two attention jobs use [PyTorch SDPA](https://docs.pytorch.org/docs/stable/generated/torch.nn.functional.scaled_dot_product_attention.html)
+with automatic backend selection and require PyTorch 2.0+. No model weights are downloaded.
 
 The report includes device/runtime details and median/p95 CUDA-event latency.
-Buffers are allocated once and cannot exceed 25% of currently free device memory.
+The preflight memory budget cannot exceed 25% of currently free VRAM. Prefill,
+decode, and train-step also reject estimates over 1 GiB and report estimated
+working-set and peak PyTorch allocation bytes. These are not hard VRAM limits;
+CUDA and individual kernels can allocate extra workspace.
 Warmup, iterations, and launch time are bounded; the time limit does not interrupt
 a GPU operation already in flight, and allocation/setup is outside timing.
 No dashboard, external service, or model download is required. These are
