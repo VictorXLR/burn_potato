@@ -36,6 +36,31 @@ python burn_potato.py [option]
 6. GPU Noise Analysis
 7. CNN Forward Pass Test
 
+## Bounded CUDA benchmarks
+
+The benchmark CLI runs separately from the dashboard and prints one JSON record
+to stdout, suitable for comparisons between drivers, devices, or deployments.
+
+```bash
+python gpu_benchmarks.py --iterations 30 gemm --size 4096 --dtype fp16
+python gpu_benchmarks.py vram-copy --mib 128
+python gpu_benchmarks.py --device 0 host-transfer --direction h2d --mib 64
+python gpu_benchmarks.py --device 0 host-transfer --direction d2h --mib 64
+```
+
+- **GEMM:** square matrix multiplication in FP32, FP16, or BF16, reporting TFLOP/s.
+- **VRAM copy:** effective device-copy GB/s (one read plus one write). Pick a
+  buffer larger than the GPU's cache to approximate device-memory bandwidth.
+- **Host transfer:** one-way GB/s between pinned host memory and the selected GPU.
+
+The report includes device/runtime details and median/p95 CUDA-event latency.
+Buffers are allocated once and cannot exceed 25% of currently free device memory.
+Warmup, iterations, and launch time are bounded; the time limit does not interrupt
+a GPU operation already in flight, and allocation/setup is outside timing.
+No dashboard, external service, or model download is required. These are
+microbenchmarks, not end-to-end model serving throughput tests. Run them only on
+devices you control and avoid GPUs serving other workloads.
+
 ## Requirements
 
 - Python 3.8+
